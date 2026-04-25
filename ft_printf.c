@@ -6,11 +6,27 @@
 /*   By: samrazaf <samrazaf@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/16 16:23:16 by samrazaf          #+#    #+#             */
-/*   Updated: 2026/02/26 11:36:12 by samrazaf         ###   ########.fr       */
+/*   Updated: 2026/04/09 10:57:08 by samrazaf         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+
+static int	check_printf(int c)
+{
+	int		i;
+	char	*str;
+
+	str = "cspdiuxX%";
+	i = 0;
+	while (str[i])
+	{
+		if (c == str[i])
+			return (1);
+		i ++;
+	}
+	return (0);
+}
 
 static int	sub_printf(int c, va_list args)
 {
@@ -45,15 +61,17 @@ int	ft_printf(const char *format, ...)
 	va_list		args;
 	int			count;
 	int			i;
-	const char	*str;
+	char		*str;
 
+	if (!format)
+		return (-1);
 	va_start(args, format);
 	str = (char *)format;
 	i = 0;
 	count = 0;
 	while (str[i])
 	{
-		if (str[i] == '%')
+		if (str[i] == '%' && check_printf(str[i + 1]))
 		{
 			i ++;
 			if (str[i])
@@ -63,5 +81,6 @@ int	ft_printf(const char *format, ...)
 			count += ft_putchar(str[i]);
 		i ++;
 	}
+	va_end(args);
 	return (count);
 }

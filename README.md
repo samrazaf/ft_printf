@@ -138,10 +138,9 @@ AI was not used to generate final code. All functions were implemented, tested, 
 - `ft_putchar` - Outputs a single character
 - `ft_putstr` - Outputs a string (handles NULL)
 - `ft_putnbr` - Outputs signed decimal integers
-- `ft_putunsnbr` - Outputs unsigned decimal integers
-- `ft_printhexa` - Outputs hexadecimal (lowercase or uppercase)
-- `ft_printhexalong` - Outputs unsigned long in hexadecimal (for pointers)
-- `ft_printpointer` - Outputs pointer addresses with "0x" prefix
+- `ft_putnbr_unsi` - Outputs unsigned decimal integers
+- `ft_putnbr_hex` - Outputs hexadecimal (lowercase or uppercase)
+- `ft_putchar_ptr` - Outputs pointer addresses with "0x" prefix
 
 Each function has been implemented according to the 42 Norm and returns the number of characters printed.
 
@@ -186,5 +185,5 @@ The function has been tested against various scenarios including:
 
 - This implementation does not support field width, precision, or flags (bonus features)
 - Type mismatches between format specifiers and arguments result in undefined behavior (as with the original printf)
-- The function uses only allowed functions: `write`, `malloc`, `free`, `va_start`, `va_arg`, `va_copy`, `va_end`
+- The function uses only allowed functions: `write`, `va_start`, `va_arg`, `va_copy`, `va_end`
 ````

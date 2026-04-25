@@ -6,7 +6,7 @@
 /*   By: samrazaf <samrazaf@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/07 10:56:01 by samrazaf          #+#    #+#             */
-/*   Updated: 2026/02/26 11:56:17 by samrazaf         ###   ########.fr       */
+/*   Updated: 2026/04/02 10:37:09 by samrazaf         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int	ft_putchar(char c)
 
 int	ft_putchar_ptr(unsigned long ptr)
 {
-	int					count;
+	int	count;
 
 	count = 0;
 	if (!ptr)
